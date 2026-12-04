@@ -29,6 +29,14 @@
     combos {
         compatible = "zmk,combos";
 
+        // Q + W: IME off, then Esc
+        esc {
+            bindings = <&esc_ime_off>;
+            key-positions = <0 1>;
+            timeout-ms = <40>;
+            layers = <0 4>;
+        };
+
         tab {
             bindings = <&kp TAB>;
             key-positions = <11 12>;
@@ -56,6 +64,14 @@
     };
 
     macros {
+        esc_ime_off: esc_ime_off {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&kp LANGUAGE_2>, <&kp ESC>;
+        };
+
         to_layer_0: to_layer_0 {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
